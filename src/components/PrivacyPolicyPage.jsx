@@ -12,7 +12,7 @@ const PrivacyPolicyPage = ({ onBack }) => {
           Back to Home
         </a>
         <div className="legal-logo">
-          <img src={`${import.meta.env.BASE_URL}logo.png`} alt="Repzy Logo" />
+          <img src={`${import.meta.env.BASE_URL}favicon.png`} alt="Repzy App Icon" />
           <span>REPZY</span>
         </div>
         <div style={{ width: '100px' }}></div> {/* Spacer for centering */}

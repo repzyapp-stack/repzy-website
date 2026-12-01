@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Features from './components/Features';
+import WaitlistBanner from './components/WaitlistBanner';
 import WaitlistPage from './components/WaitlistPage';
 import PrivacyPolicyPage from './components/PrivacyPolicyPage';
 import TermsOfServicePage from './components/TermsOfServicePage';
@@ -70,6 +71,7 @@ function App() {
           <>
             <Hero onNavigate={navigateTo} />
             <Features />
+            <WaitlistBanner onNavigate={navigateTo} />
           </>
         ) : currentPage === 'privacy' ? (
           <PrivacyPolicyPage onBack={() => navigateTo('home')} />

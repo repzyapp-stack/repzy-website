@@ -1,7 +1,17 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 const Header = ({ currentPage, onNavigate }) => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 40);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const handleNavClick = (e, targetId) => {
     if (e) e.preventDefault();
@@ -29,19 +39,19 @@ const Header = ({ currentPage, onNavigate }) => {
   };
 
   return (
-    <header className="glass-nav">
+    <div className="site-header-slot">
+      <header className={`glass-nav${isScrolled ? ' glass-nav--scrolled' : ''}`}>
       <div className="container header-container">
         <a 
           href="/" 
-          className="logo" 
-          style={{ display: 'flex', alignItems: 'center', gap: '0', marginLeft: '-15px' }}
+          className="logo header-logo" 
           onClick={(e) => { e.preventDefault(); onNavigate('home'); }}
         >
-          <img src={`${import.meta.env.BASE_URL}logo.png`} alt="Repzy Logo" style={{ height: '80px', objectFit: 'contain', margin: '-20px 0' }} />
-          <div style={{ marginLeft: '-16px' }}>REPZY</div>
+          <img src={`${import.meta.env.BASE_URL}favicon.png`} alt="Repzy App Icon" className="header-logo-img" />
+          <div className="header-logo-text">REPZY</div>
         </a>
         
-        <nav className="nav-links">
+        <nav className="nav-links" aria-label="Primary">
           <a href="#home" onClick={(e) => handleNavClick(e, 'home')}>Home</a>
           <a href="#features" onClick={(e) => handleNavClick(e, 'features')}>Features</a>
           <a href="#waitlist" onClick={(e) => handleNavClick(e, 'waitlist')}>Waitlist</a>
@@ -51,7 +61,6 @@ const Header = ({ currentPage, onNavigate }) => {
            <button 
              className="btn btn-primary desktop-waitlist-btn" 
              onClick={() => onNavigate('waitlist')}
-             style={{ padding: '8px 20px', fontSize: '0.9rem' }}
            >
              Join Waitlist
            </button>
@@ -60,8 +69,9 @@ const Header = ({ currentPage, onNavigate }) => {
              className="mobile-menu-toggle" 
              onClick={() => setMenuOpen(!menuOpen)}
              aria-label="Toggle Menu"
+             aria-expanded={menuOpen}
            >
-             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                {menuOpen ? (
                  <>
                    <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -86,7 +96,8 @@ const Header = ({ currentPage, onNavigate }) => {
           <a href="#waitlist" onClick={(e) => handleNavClick(e, 'waitlist')}>Waitlist</a>
         </div>
       )}
-    </header>
+      </header>
+    </div>
   );
 };
 

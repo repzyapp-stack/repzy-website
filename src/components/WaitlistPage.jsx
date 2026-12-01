@@ -42,7 +42,7 @@ const WaitlistPage = ({ onBack }) => {
       <div className="container">
         <div className="waitlist-card glass-panel animate-fade-in-up">
           <div className="waitlist-card-header">
-            <span className="waitlist-tag">Get Early Access</span>
+            <span className="waitlist-tag">Become Founding Member</span>
             <h2>Join the Repzy Waitlist</h2>
             <p>Be the first to know when we launch and secure exclusive early-bird benefits and features.</p>
           </div>
@@ -51,7 +51,7 @@ const WaitlistPage = ({ onBack }) => {
             <div className="waitlist-page-success animate-fade-in-up">
               <span className="big-success-icon" style={{ fontSize: '4rem', display: 'block', marginBottom: '1rem' }}>🎉</span>
               <h3>Spot Secured!</h3>
-              <p>You're officially on the list. We will send an email to <strong style={{ color: 'var(--primary)' }}>{email}</strong> the exact moment Repzy launches.</p>
+              <p>You're officially on the list. We will send an email to <strong style={{ color: 'var(--color-primary)' }}>{email}</strong> the exact moment Repzy launches.</p>
               <button onClick={onBack} className="btn btn-primary mt-4" style={{ marginTop: '2rem', width: '100%' }}>
                 Back to Home
               </button>
@@ -67,10 +67,10 @@ const WaitlistPage = ({ onBack }) => {
                   required
                   disabled={isLoading}
                   className="waitlist-page-input"
-                  style={{ borderColor: error ? 'red' : undefined }}
+                  style={{ borderColor: error ? '#ff6b6b' : undefined }}
                 />
               </div>
-              {error && <p style={{ color: 'red', fontSize: '0.9rem', marginTop: '-0.5rem', marginBottom: '1rem' }}>{error}</p>}
+              {error && <p style={{ color: '#ff6b6b', fontSize: '0.9rem', marginTop: '-0.5rem', marginBottom: '1rem' }}>{error}</p>}
               <button type="submit" disabled={isLoading} className="btn btn-primary waitlist-page-btn" style={{ opacity: isLoading ? 0.7 : 1 }}>
                 {isLoading ? 'Securing Spot...' : 'Request Early Access'}
               </button>
