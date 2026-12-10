@@ -1,4 +1,5 @@
 import React from 'react';
+import AppStoreBadge from './AppStoreBadge';
 
 const WaitlistBanner = ({ onNavigate }) => {
   return (
@@ -14,21 +15,15 @@ const WaitlistBanner = ({ onNavigate }) => {
               decoding="async"
             />
             <div className="cta-banner-copy">
-              <span className="section-label">BECOME FOUNDING MEMBER</span>
-              <h2 id="waitlist-banner-title">Join the Repzy Waitlist.</h2>
+              <span className="section-label">NOW AVAILABLE ON IOS</span>
+              <h2 id="waitlist-banner-title">Download Repzy on the App Store.</h2>
               <p>
-                Be the first to know when we launch and secure early-bird access.
+                Track your workouts smarter with the fastest, cleanest gym log built for serious lifters.
               </p>
             </div>
           </div>
           <div className="cta-banner-actions">
-            <button
-              type="button"
-              className="btn btn-primary cta-banner-btn"
-              onClick={() => onNavigate('waitlist')}
-            >
-              Join Waitlist
-            </button>
+            <AppStoreBadge width={216} height={72} />
           </div>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import React from 'react';
+import AppStoreBadge from './AppStoreBadge';
 
 const HERO_PHONES = [
   {
@@ -53,12 +54,7 @@ const Hero = ({ onNavigate }) => {
           </p>
 
           <div className="hero-actions animate-fade-in-up delay-200">
-            <button
-              className="btn btn-primary hero-cta-btn"
-              onClick={() => onNavigate('waitlist')}
-            >
-              Join Waitlist
-            </button>
+            <AppStoreBadge width={246} height={82} />
           </div>
         </div>
 

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import AppStoreBadge, { APP_STORE_URL } from './AppStoreBadge';
 
 const Header = ({ currentPage, onNavigate }) => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -54,16 +55,16 @@ const Header = ({ currentPage, onNavigate }) => {
         <nav className="nav-links" aria-label="Primary">
           <a href="#home" onClick={(e) => handleNavClick(e, 'home')}>Home</a>
           <a href="#features" onClick={(e) => handleNavClick(e, 'features')}>Features</a>
-          <a href="#waitlist" onClick={(e) => handleNavClick(e, 'waitlist')}>Waitlist</a>
+          <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">Download</a>
         </nav>
         
         <div className="header-actions">
-           <button 
-             className="btn btn-primary desktop-waitlist-btn" 
-             onClick={() => onNavigate('waitlist')}
-           >
-             Join Waitlist
-           </button>
+           <AppStoreBadge
+             width={114}
+             height={38}
+             className="desktop-waitlist-btn"
+             style={{ padding: 0, background: 'transparent', border: 'none', lineHeight: 0 }}
+           />
            
            <button 
              className="mobile-menu-toggle" 
@@ -93,7 +94,7 @@ const Header = ({ currentPage, onNavigate }) => {
         <div className="mobile-dropdown-menu animate-fade-in">
           <a href="#home" onClick={(e) => handleNavClick(e, 'home')}>Home</a>
           <a href="#features" onClick={(e) => handleNavClick(e, 'features')}>Features</a>
-          <a href="#waitlist" onClick={(e) => handleNavClick(e, 'waitlist')}>Waitlist</a>
+          <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>Download</a>
         </div>
       )}
       </header>
