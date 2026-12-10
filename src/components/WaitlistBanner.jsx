@@ -23,7 +23,7 @@ const WaitlistBanner = ({ onNavigate }) => {
             </div>
           </div>
           <div className="cta-banner-actions">
-            <AppStoreBadge width={216} height={72} />
+            <AppStoreBadge className="banner-app-store-badge" />
           </div>
         </div>
       </div>

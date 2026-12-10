@@ -6,7 +6,14 @@ export const APP_STORE_URL =
 const APP_STORE_BADGE_SRC =
   'https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us?releaseDate=1796860800';
 
-const AppStoreBadge = ({ width = 210, height = 70, className = '', style = {} }) => {
+const AppStoreBadge = ({ width, height, className = '', style = {} }) => {
+  const imgStyle = {
+    verticalAlign: 'middle',
+    objectFit: 'contain',
+    ...(width ? { width: `${width}px` } : {}),
+    ...(height ? { height: `${height}px` } : {}),
+  };
+
   return (
     <a
       href={APP_STORE_URL}
@@ -19,12 +26,8 @@ const AppStoreBadge = ({ width = 210, height = 70, className = '', style = {} })
       <img
         src={APP_STORE_BADGE_SRC}
         alt="Download on the App Store"
-        style={{
-          width: `${width}px`,
-          height: `${height}px`,
-          verticalAlign: 'middle',
-          objectFit: 'contain',
-        }}
+        className="app-store-badge-img"
+        style={imgStyle}
       />
     </a>
   );

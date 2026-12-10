@@ -338,6 +338,16 @@ p {
   box-shadow: 0 14px 36px rgba(203, 254, 3, 0.25);
 }
 
+.hero-app-store-badge .app-store-badge-img {
+  width: 210px;
+  height: 70px;
+}
+
+.banner-app-store-badge .app-store-badge-img {
+  width: 195px;
+  height: 65px;
+}
+
 .hero-trio-stage {
   position: relative;
   width: min(1100px, 100%);
@@ -1976,6 +1986,12 @@ header {
   .hero-cta-btn {
     padding: 0.88rem 2rem;
     font-size: 0.96rem;
+  }
+
+  .hero-app-store-badge .app-store-badge-img,
+  .banner-app-store-badge .app-store-badge-img {
+    width: 156px;
+    height: 52px;
   }
 
   .hero-actions {

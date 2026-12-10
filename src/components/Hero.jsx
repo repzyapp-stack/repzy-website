@@ -54,7 +54,7 @@ const Hero = ({ onNavigate }) => {
           </p>
 
           <div className="hero-actions animate-fade-in-up delay-200">
-            <AppStoreBadge width={246} height={82} />
+            <AppStoreBadge className="hero-app-store-badge" />
           </div>
         </div>
 
